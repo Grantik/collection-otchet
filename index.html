@@ -145,6 +145,46 @@ mark.nd{background:var(--warning);color:#20160a;padding:0 3px;border-radius:3px;
 </section>
 
 <section class="slide" id="s4">
+  <h2>OCR против Vision</h2>
+  <p class="sub">Сколько строк распознано неуверенно — по каждому делу.</p>
+  <div class="kpirow">
+    <div class="cell"><b>2 490</b><span>страниц сканов · RapidOCR</span></div>
+    <div class="cell"><b>89 775</b><span>строк-боксов распознано</span></div>
+    <div class="cell"><b>16.1%</b><span>строк со score &lt; 0,8 · 14 449</span></div>
+    <div class="cell"><b>9.9%</b><span>строк со score &lt; 0,7 · 8 874</span></div>
+  </div>
+  <p class="quote">Порог: строка со score &lt; 0,7 <b>или</b> строка с цифрой и score &lt; 0,8 → кандидат в Vision.
+  Таких <b>11 070 строк (12.3%)</b> на <b>1 368 страницах (54.9%)</b> из 2 490.</p>
+  <details><summary>По каждому делу: страницы, строки, score ниже 0,9 / 0,8 / 0,7, цифры ниже 0,8, кандидаты в Vision</summary>
+  <table class="table3">
+    <tr><th>Дело</th><th>Стр.</th><th>Строк</th><th>&lt;0,9</th><th>&lt;0,8</th><th>&lt;0,7</th><th>Цифры &lt;0,8</th><th>Кандидатов</th><th>Стр.-кандидатов</th></tr>
+    <tr><td>суб · Дело 01</td><td class="mono">77</td><td class="mono">1 798</td><td class="mono">524</td><td class="mono" style="color:var(--warning)">326</td><td class="mono">203</td><td class="mono">107</td><td class="mono" style="color:var(--data)">247</td><td class="mono">37</td></tr>
+<tr><td>суб · Дело 03</td><td class="mono">216</td><td class="mono">2 534</td><td class="mono">811</td><td class="mono" style="color:var(--warning)">440</td><td class="mono">269</td><td class="mono">81</td><td class="mono" style="color:var(--data)">310</td><td class="mono">127</td></tr>
+<tr><td>суб · Дело 07</td><td class="mono">89</td><td class="mono">2 659</td><td class="mono">929</td><td class="mono" style="color:var(--warning)">544</td><td class="mono">363</td><td class="mono">157</td><td class="mono" style="color:var(--data)">415</td><td class="mono">69</td></tr>
+<tr><td>суб · Дело 08</td><td class="mono">347</td><td class="mono">21 747</td><td class="mono">7 987</td><td class="mono" style="color:var(--warning)">4 255</td><td class="mono">2 494</td><td class="mono">2 230</td><td class="mono" style="color:var(--data)">3 577</td><td class="mono">208</td></tr>
+<tr><td>суб · Дело 10</td><td class="mono">294</td><td class="mono">4 223</td><td class="mono">1 510</td><td class="mono" style="color:var(--warning)">984</td><td class="mono">592</td><td class="mono">167</td><td class="mono" style="color:var(--data)">648</td><td class="mono">78</td></tr>
+<tr><td>суб · Дело 13</td><td class="mono">133</td><td class="mono">2 984</td><td class="mono">615</td><td class="mono" style="color:var(--warning)">299</td><td class="mono">174</td><td class="mono">64</td><td class="mono" style="color:var(--data)">213</td><td class="mono">53</td></tr>
+<tr><td>суб · Дело 14</td><td class="mono">53</td><td class="mono">4 504</td><td class="mono">713</td><td class="mono" style="color:var(--warning)">367</td><td class="mono">215</td><td class="mono">91</td><td class="mono" style="color:var(--data)">261</td><td class="mono">42</td></tr>
+<tr><td>суб · Дело 16</td><td class="mono">39</td><td class="mono">2 330</td><td class="mono">471</td><td class="mono" style="color:var(--warning)">190</td><td class="mono">114</td><td class="mono">73</td><td class="mono" style="color:var(--data)">155</td><td class="mono">32</td></tr>
+<tr><td>суб · Дело 18</td><td class="mono">38</td><td class="mono">489</td><td class="mono">175</td><td class="mono" style="color:var(--warning)">96</td><td class="mono">60</td><td class="mono">25</td><td class="mono" style="color:var(--data)">72</td><td class="mono">15</td></tr>
+<tr><td>суб · Дело 19</td><td class="mono">260</td><td class="mono">13 851</td><td class="mono">2 771</td><td class="mono" style="color:var(--warning)">1 594</td><td class="mono">945</td><td class="mono">497</td><td class="mono" style="color:var(--data)">1 150</td><td class="mono">143</td></tr>
+<tr><td>рег · Дело 02</td><td class="mono">398</td><td class="mono">7 387</td><td class="mono">1 623</td><td class="mono" style="color:var(--warning)">1 003</td><td class="mono">661</td><td class="mono">261</td><td class="mono" style="color:var(--data)">772</td><td class="mono">156</td></tr>
+<tr><td>рег · Дело 04</td><td class="mono">76</td><td class="mono">5 010</td><td class="mono">1 071</td><td class="mono" style="color:var(--warning)">658</td><td class="mono">402</td><td class="mono">158</td><td class="mono" style="color:var(--data)">476</td><td class="mono">66</td></tr>
+<tr><td>рег · Дело 05</td><td class="mono">48</td><td class="mono">2 500</td><td class="mono">909</td><td class="mono" style="color:var(--warning)">614</td><td class="mono">431</td><td class="mono">250</td><td class="mono" style="color:var(--data)">510</td><td class="mono">37</td></tr>
+<tr><td>рег · Дело 06</td><td class="mono">102</td><td class="mono">4 676</td><td class="mono">1 131</td><td class="mono" style="color:var(--warning)">678</td><td class="mono">434</td><td class="mono">134</td><td class="mono" style="color:var(--data)">490</td><td class="mono">64</td></tr>
+<tr><td>рег · Дело 09</td><td class="mono">15</td><td class="mono">918</td><td class="mono">273</td><td class="mono" style="color:var(--warning)">178</td><td class="mono">105</td><td class="mono">47</td><td class="mono" style="color:var(--data)">125</td><td class="mono">13</td></tr>
+<tr><td>рег · Дело 11</td><td class="mono">71</td><td class="mono">4 282</td><td class="mono">971</td><td class="mono" style="color:var(--warning)">517</td><td class="mono">280</td><td class="mono">105</td><td class="mono" style="color:var(--data)">325</td><td class="mono">61</td></tr>
+<tr><td>рег · Дело 12</td><td class="mono">131</td><td class="mono">4 195</td><td class="mono">1 338</td><td class="mono" style="color:var(--warning)">843</td><td class="mono">540</td><td class="mono">265</td><td class="mono" style="color:var(--data)">658</td><td class="mono">85</td></tr>
+<tr><td>рег · Дело 15</td><td class="mono">9</td><td class="mono">653</td><td class="mono">155</td><td class="mono" style="color:var(--warning)">98</td><td class="mono">67</td><td class="mono">31</td><td class="mono" style="color:var(--data)">75</td><td class="mono">8</td></tr>
+<tr><td>рег · Дело 17</td><td class="mono">82</td><td class="mono">2 327</td><td class="mono">924</td><td class="mono" style="color:var(--warning)">673</td><td class="mono">471</td><td class="mono">213</td><td class="mono" style="color:var(--data)">526</td><td class="mono">63</td></tr>
+<tr><td>рег · Дело 20</td><td class="mono">12</td><td class="mono">708</td><td class="mono">130</td><td class="mono" style="color:var(--warning)">92</td><td class="mono">54</td><td class="mono">18</td><td class="mono" style="color:var(--data)">65</td><td class="mono">11</td></tr>
+  </table>
+  </details>
+  <p class="small">В этом слепом прогоне Vision не вызывался — score мы не смотрели, брали OCR как есть. Аудит задним числом показывает, сколько строк и страниц пришлось бы дослать в Vision. Пример из пилота: номер «415050» со score 0,62 → Vision перечитал «030514».</p>
+  <p class="hook"><a href="#" onclick="go(5);return false">Что осталось внутри, а что ушло наружу →</a></p>
+</section>
+
+<section class="slide" id="s5">
   <h2>Что осталось внутри. Что ушло наружу.</h2>
   <p class="sub">Граница между локальной обработкой и внешними моделями.</p>
   <div class="zones">
@@ -178,10 +218,10 @@ mark.nd{background:var(--warning);color:#20160a;padding:0 3px;border-radius:3px;
       <div class="step"><div class="t">20.12</div><div>20 дел слепого теста: OCR 2 490 стр. → 40 исков (2 модели).</div></div>
     </div>
   </details>
-  <p class="hook"><a href="#" onclick="go(5);return false">Теперь можно открыть любое дело →</a></p>
+  <p class="hook"><a href="#" onclick="go(6);return false">Теперь можно открыть любое дело →</a></p>
 </section>
 
-<section class="slide" id="s5">
+<section class="slide" id="s6">
   <h2>Теперь можно открыть любое дело</h2>
   <p class="sub">20 дел × 2 модели = 40 сформированных исков.</p>
   <p class="micro">10 суброгаций · 10 регрессов · 0 незаполненных плейсхолдеров</p>
@@ -4588,19 +4628,19 @@ Email: OSR@renins.com
 ВАЖНО! При оплате в графе «Назначение платежа» необходимо указать № 002GS25-004833.</pre></details>
 </article>
   </div>
-  <p class="hook"><a href="#" onclick="go(6);return false">Сколько стоит один иск? →</a></p>
+  <p class="hook"><a href="#" onclick="go(7);return false">Сколько стоит один иск? →</a></p>
 </section>
 
-<section class="slide" id="s6">
+<section class="slide" id="s7">
   <h2>Сколько стоит один иск?</h2>
   <p class="sub">Считаем не только финальную генерацию, но и все обращения к моделям.</p>
   <div class="bigcost">≈ 17 ₽</div>
   <p class="micro">$8.69 ÷ 40 сформированных исков</p>
   <p class="small" style="margin-top:16px">Один прогон генерации — $0.02. В расчёт включён весь расход на модели за эксперимент; без локальных вычислений, разработки и юридической проверки.</p>
-  <p class="hook">Семнадцать рублей за иск — хорошая цена. Если иск правильный. <a href="#" onclick="go(7);return false">→</a></p>
+  <p class="hook">Семнадцать рублей за иск — хорошая цена. Если иск правильный. <a href="#" onclick="go(8);return false">→</a></p>
 </section>
 
-<section class="slide" id="s7">
+<section class="slide" id="s8">
   <div class="micro">ФИНАЛ</div>
   <div class="finalrow">
     <div class="b"><div class="n green">40</div><div class="cap">сформировано</div></div>
